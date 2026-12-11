@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.0](https://github.com/totaldebug/armadarr-card/compare/v1.0.0...v1.1.0) (2026-12-11)
+
+
+### Features
+
+* fix CI/security/theming bugs and add opt-in layouts, Hub tabs, and Search & Add ([a2e1262](https://github.com/totaldebug/armadarr-card/commit/a2e12625b02a427cdad1d68e0ef068cc53c03e49))
+* fix CI/security/theming bugs and add opt-in layouts, Hub tabs, and Search & Add ([7e441b0](https://github.com/totaldebug/armadarr-card/commit/7e441b0c0fd8969b956ccd585ed22b53272c5bf6))
+
 ## 1.0.0 (2026-03-27)
 
 
