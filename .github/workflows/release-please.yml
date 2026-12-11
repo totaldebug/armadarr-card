@@ -28,17 +28,17 @@ jobs:
         if: ${{ steps.release.outputs.release_created }}
         uses: actions/setup-node@v6
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Install pnpm
         if: ${{ steps.release.outputs.release_created }}
         uses: pnpm/action-setup@v5
         with:
-          version: 8
+          version: 9
 
       - name: Install dependencies
         if: ${{ steps.release.outputs.release_created }}
-        run: pnpm install
+        run: pnpm install --frozen-lockfile
 
       - name: Build Project
         if: ${{ steps.release.outputs.release_created }}

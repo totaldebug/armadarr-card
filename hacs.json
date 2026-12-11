@@ -1,4 +1,5 @@
 {
   "name": "Armadarr Card",
-  "filename": "armadarr-card.js"
+  "filename": "armadarr-card.js",
+  "render_readme": true
 }
