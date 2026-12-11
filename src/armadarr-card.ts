@@ -406,9 +406,11 @@ export class ArmadarrCard extends LitElement implements LovelaceCard {
       return html`
         <ha-card class="armadarr-card armadarr-no-data">
           <div class="armadarr-card-container">
-            ${this.config.title
-              ? html`<div class="armadarr-header">${this.config.title}</div>`
-              : nothing}
+            ${
+              this.config.title
+                ? html`<div class="armadarr-header">${this.config.title}</div>`
+                : nothing
+            }
             <div class="armadarr-empty">${localize(this.hass, 'no_entity_configured')}</div>
           </div>
         </ha-card>
@@ -445,9 +447,11 @@ export class ArmadarrCard extends LitElement implements LovelaceCard {
       return html`
         <ha-card class="armadarr-card armadarr-no-data">
           <div class="armadarr-card-container">
-            ${this.config.title
-              ? html`<div class="armadarr-header">${this.config.title}</div>`
-              : nothing}
+            ${
+              this.config.title
+                ? html`<div class="armadarr-header">${this.config.title}</div>`
+                : nothing
+            }
             <div class="armadarr-empty">
               ${localize(this.hass, 'entity_unavailable', {
                 entity: sensorResult.unavailableEntity,
@@ -495,9 +499,11 @@ export class ArmadarrCard extends LitElement implements LovelaceCard {
       return html`
         <ha-card class="armadarr-card armadarr-no-data">
           <div class="armadarr-card-container">
-            ${this.config.title
-              ? html`<div class="armadarr-header">${this.config.title}</div>`
-              : nothing}
+            ${
+              this.config.title
+                ? html`<div class="armadarr-header">${this.config.title}</div>`
+                : nothing
+            }
             <div class="armadarr-empty">${localize(this.hass, 'no_media_data')}</div>
           </div>
         </ha-card>
@@ -507,92 +513,106 @@ export class ArmadarrCard extends LitElement implements LovelaceCard {
     return html`
       <ha-card class="armadarr-card">
         <div class="armadarr-card-container">
-          ${hasHeaderContent
-            ? html`
-                <div class="armadarr-card-header">
-                  ${this.config.title
-                    ? html`<div class="armadarr-header">${this.config.title}</div>`
-                    : html`<div></div>`}
-                  <div class="armadarr-header-actions">
-                    ${this.config.show_search_missing && isWantedContext
-                      ? html`
-                          <button
-                            type="button"
-                            class="armadarr-icon-button"
-                            @click="${this._handleSearchMissing}"
-                            ?disabled="${this._searchingMissing}"
-                            title="${localize(this.hass, 'search_all_missing')}"
-                            aria-label="${localize(this.hass, 'search_all_missing')}"
-                          >
-                            <ha-icon
-                              .icon="${this._searchingMissing ? 'mdi:loading' : 'mdi:magnify-scan'}"
-                            ></ha-icon>
-                          </button>
-                        `
-                      : nothing}
-                    ${this.config.enable_search_add
-                      ? html`
-                          <button
-                            type="button"
-                            class="armadarr-icon-button"
-                            @click="${this._openSearchAddModal}"
-                            title="${localize(this.hass, 'search_add_button')}"
-                            aria-label="${localize(this.hass, 'search_add_button')}"
-                          >
-                            <ha-icon .icon="${'mdi:plus'}"></ha-icon>
-                          </button>
-                        `
-                      : nothing}
-                    ${this.config.show_tabs || this.config.show_status_bar
-                      ? html`
-                          <button
-                            type="button"
-                            class="armadarr-icon-button"
-                            @click="${this._handleRefresh}"
-                            title="${localize(this.hass, 'refresh')}"
-                            aria-label="${localize(this.hass, 'refresh')}"
-                          >
-                            <ha-icon .icon="${'mdi:refresh'}"></ha-icon>
-                          </button>
-                        `
-                      : nothing}
-                    ${isCollapsible &&
-                    (!this.config.show_tabs ||
-                      this._activeTab === 'upcoming' ||
-                      this._activeTab === 'wanted')
-                      ? html`
-                          <button
-                            type="button"
-                            class="armadarr-collapse-control"
-                            @click="${this._toggleCollapse}"
-                            aria-expanded="${String(!this._collapsed)}"
-                            aria-label="${localize(
-                              this.hass,
-                              this._collapsed ? 'expand' : 'collapse',
-                            )}"
-                            title="${localize(this.hass, this._collapsed ? 'expand' : 'collapse')}"
-                          >
-                            <ha-icon
-                              class="armadarr-collapse-icon"
-                              .icon="${this._collapsed ? 'mdi:chevron-down' : 'mdi:chevron-up'}"
-                            ></ha-icon>
-                          </button>
-                        `
-                      : nothing}
+          ${
+            hasHeaderContent
+              ? html`
+                  <div class="armadarr-card-header">
+                    ${
+                      this.config.title
+                        ? html`<div class="armadarr-header">${this.config.title}</div>`
+                        : html`<div></div>`
+                    }
+                    <div class="armadarr-header-actions">
+                      ${
+                        this.config.show_search_missing && isWantedContext
+                          ? html`
+                              <button
+                                type="button"
+                                class="armadarr-icon-button"
+                                @click="${this._handleSearchMissing}"
+                                ?disabled="${this._searchingMissing}"
+                                title="${localize(this.hass, 'search_all_missing')}"
+                                aria-label="${localize(this.hass, 'search_all_missing')}"
+                              >
+                                <ha-icon
+                                  .icon="${this._searchingMissing ? 'mdi:loading' : 'mdi:magnify-scan'}"
+                                ></ha-icon>
+                              </button>
+                            `
+                          : nothing
+                      }
+                      ${
+                        this.config.enable_search_add
+                          ? html`
+                              <button
+                                type="button"
+                                class="armadarr-icon-button"
+                                @click="${this._openSearchAddModal}"
+                                title="${localize(this.hass, 'search_add_button')}"
+                                aria-label="${localize(this.hass, 'search_add_button')}"
+                              >
+                                <ha-icon .icon="${'mdi:plus'}"></ha-icon>
+                              </button>
+                            `
+                          : nothing
+                      }
+                      ${
+                        this.config.show_tabs || this.config.show_status_bar
+                          ? html`
+                              <button
+                                type="button"
+                                class="armadarr-icon-button"
+                                @click="${this._handleRefresh}"
+                                title="${localize(this.hass, 'refresh')}"
+                                aria-label="${localize(this.hass, 'refresh')}"
+                              >
+                                <ha-icon .icon="${'mdi:refresh'}"></ha-icon>
+                              </button>
+                            `
+                          : nothing
+                      }
+                      ${
+                        isCollapsible &&
+                        (!this.config.show_tabs ||
+                          this._activeTab === 'upcoming' ||
+                          this._activeTab === 'wanted')
+                          ? html`
+                              <button
+                                type="button"
+                                class="armadarr-collapse-control"
+                                @click="${this._toggleCollapse}"
+                                aria-expanded="${String(!this._collapsed)}"
+                                aria-label="${localize(
+                                  this.hass,
+                                  this._collapsed ? 'expand' : 'collapse',
+                                )}"
+                                title="${localize(this.hass, this._collapsed ? 'expand' : 'collapse')}"
+                              >
+                                <ha-icon
+                                  class="armadarr-collapse-icon"
+                                  .icon="${this._collapsed ? 'mdi:chevron-down' : 'mdi:chevron-up'}"
+                                ></ha-icon>
+                              </button>
+                            `
+                          : nothing
+                      }
+                    </div>
                   </div>
-                </div>
-              `
-            : nothing}
+                `
+              : nothing
+          }
           ${this.config.show_status_bar ? this._renderStatusBar() : nothing}
           ${this.config.show_tabs ? this._renderTabs() : nothing}
-          ${!this.config.show_tabs || this._activeTab === 'upcoming' || this._activeTab === 'wanted'
-            ? html`
-                ${this._renderFilterControls(availableApps)}
-                ${this._renderMediaList(itemsToShow, rawItems.length, sensorResult, imageStyle)}
-              `
-            : this._activeTab === 'queue'
-              ? this._renderQueueView()
-              : this._renderHistoryView()}
+          ${
+            !this.config.show_tabs || this._activeTab === 'upcoming' || this._activeTab === 'wanted'
+              ? html`
+                  ${this._renderFilterControls(availableApps)}
+                  ${this._renderMediaList(itemsToShow, rawItems.length, sensorResult, imageStyle)}
+                `
+              : this._activeTab === 'queue'
+                ? this._renderQueueView()
+                : this._renderHistoryView()
+          }
         </div>
       </ha-card>
       ${this._detailItem ? this._renderDetailModal(this._detailItem) : nothing}
@@ -620,36 +640,44 @@ export class ArmadarrCard extends LitElement implements LovelaceCard {
           <span class="armadarr-status-dot ${allConnected ? '' : 'offline'}"></span>
           ${localize(this.hass, allConnected ? 'online' : 'offline')}
         </span>
-        ${totalQueue > 0
-          ? html`<span class="armadarr-status-pill">
-              <ha-icon .icon="${'mdi:tray-full'}" style="--mdc-icon-size: 14px;"></ha-icon>
-              ${totalQueue}
-            </span>`
-          : nothing}
-        ${minFreeGb !== null
-          ? html`<span class="armadarr-status-pill">
-              <ha-icon .icon="${'mdi:harddisk'}" style="--mdc-icon-size: 14px;"></ha-icon>
-              ${localize(this.hass, 'free_space', { gb: minFreeGb.toFixed(1) })}
-            </span>`
-          : nothing}
-        ${hasUpdate
-          ? html`<span class="armadarr-status-pill update">
-              <ha-icon .icon="${'mdi:package-up'}" style="--mdc-icon-size: 14px;"></ha-icon>
-              ${localize(this.hass, 'update_available')}
-            </span>`
-          : nothing}
-        ${totalHealth > 0
-          ? html`<button
-              type="button"
-              class="armadarr-status-pill warning"
-              @click="${() => {
-                this._healthModalStatus = statuses.filter((s) => s.health.length > 0);
-              }}"
-            >
-              <ha-icon .icon="${'mdi:alert-circle'}" style="--mdc-icon-size: 14px;"></ha-icon>
-              ${localize(this.hass, 'health_issues', { count: totalHealth })}
-            </button>`
-          : nothing}
+        ${
+          totalQueue > 0
+            ? html`<span class="armadarr-status-pill">
+                <ha-icon .icon="${'mdi:tray-full'}" style="--mdc-icon-size: 14px;"></ha-icon>
+                ${totalQueue}
+              </span>`
+            : nothing
+        }
+        ${
+          minFreeGb !== null
+            ? html`<span class="armadarr-status-pill">
+                <ha-icon .icon="${'mdi:harddisk'}" style="--mdc-icon-size: 14px;"></ha-icon>
+                ${localize(this.hass, 'free_space', { gb: minFreeGb.toFixed(1) })}
+              </span>`
+            : nothing
+        }
+        ${
+          hasUpdate
+            ? html`<span class="armadarr-status-pill update">
+                <ha-icon .icon="${'mdi:package-up'}" style="--mdc-icon-size: 14px;"></ha-icon>
+                ${localize(this.hass, 'update_available')}
+              </span>`
+            : nothing
+        }
+        ${
+          totalHealth > 0
+            ? html`<button
+                type="button"
+                class="armadarr-status-pill warning"
+                @click="${() => {
+                  this._healthModalStatus = statuses.filter((s) => s.health.length > 0);
+                }}"
+              >
+                <ha-icon .icon="${'mdi:alert-circle'}" style="--mdc-icon-size: 14px;"></ha-icon>
+                ${localize(this.hass, 'health_issues', { count: totalHealth })}
+              </button>`
+            : nothing
+        }
       </div>
     `;
   }
@@ -688,9 +716,11 @@ export class ArmadarrCard extends LitElement implements LovelaceCard {
               }}"
             >
               <span>${tab.label}</span>
-              ${tab.count !== undefined
-                ? html`<span class="armadarr-tab-badge">${tab.count}</span>`
-                : nothing}
+              ${
+                tab.count !== undefined
+                  ? html`<span class="armadarr-tab-badge">${tab.count}</span>`
+                  : nothing
+              }
             </button>
           `,
         )}
@@ -705,48 +735,52 @@ export class ArmadarrCard extends LitElement implements LovelaceCard {
 
     return html`
       <div class="armadarr-controls">
-        ${showSearch
-          ? html`
-              <input
-                type="search"
-                class="armadarr-search-input"
-                .value="${this._searchQuery}"
-                placeholder="${localize(this.hass, 'search_placeholder')}"
-                aria-label="${localize(this.hass, 'search_placeholder')}"
-                @input="${(e: Event) => {
-                  this._searchQuery = (e.target as HTMLInputElement).value;
-                }}"
-              />
-            `
-          : nothing}
-        ${showFilters
-          ? html`
-              <div class="armadarr-chips" role="group">
-                <button
-                  type="button"
-                  class="armadarr-chip ${this._appFilter === 'all' ? 'active' : ''}"
-                  @click="${() => {
-                    this._appFilter = 'all';
+        ${
+          showSearch
+            ? html`
+                <input
+                  type="search"
+                  class="armadarr-search-input"
+                  .value="${this._searchQuery}"
+                  placeholder="${localize(this.hass, 'search_placeholder')}"
+                  aria-label="${localize(this.hass, 'search_placeholder')}"
+                  @input="${(e: Event) => {
+                    this._searchQuery = (e.target as HTMLInputElement).value;
                   }}"
-                >
-                  ${localize(this.hass, 'all_filter')}
-                </button>
-                ${availableApps.map(
-                  (app) => html`
-                    <button
-                      type="button"
-                      class="armadarr-chip ${this._appFilter === app ? 'active' : ''}"
-                      @click="${() => {
-                        this._appFilter = app;
-                      }}"
-                    >
-                      ${app}
-                    </button>
-                  `,
-                )}
-              </div>
-            `
-          : nothing}
+                />
+              `
+            : nothing
+        }
+        ${
+          showFilters
+            ? html`
+                <div class="armadarr-chips" role="group">
+                  <button
+                    type="button"
+                    class="armadarr-chip ${this._appFilter === 'all' ? 'active' : ''}"
+                    @click="${() => {
+                      this._appFilter = 'all';
+                    }}"
+                  >
+                    ${localize(this.hass, 'all_filter')}
+                  </button>
+                  ${availableApps.map(
+                    (app) => html`
+                      <button
+                        type="button"
+                        class="armadarr-chip ${this._appFilter === app ? 'active' : ''}"
+                        @click="${() => {
+                          this._appFilter = app;
+                        }}"
+                      >
+                        ${app}
+                      </button>
+                    `,
+                  )}
+                </div>
+              `
+            : nothing
+        }
       </div>
     `;
   }
@@ -862,45 +896,57 @@ export class ArmadarrCard extends LitElement implements LovelaceCard {
       itemContent = html`
         <div class="armadarr-image-container">
           ${this._renderMediaImage(image, item.title, fallbackIcon)}
-          ${trailerUrl
-            ? html`
-                <a
-                  href="${trailerUrl}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="armadarr-trailer"
-                  aria-label="${localize(this.hass, 'watch_trailer')}"
-                  title="${localize(this.hass, 'watch_trailer')}"
-                  @click="${(e: Event) => e.stopPropagation()}"
-                >
-                  <ha-icon .icon="${'mdi:play-circle'}" class="armadarr-trailer-icon"></ha-icon>
-                </a>
-              `
-            : nothing}
+          ${
+            trailerUrl
+              ? html`
+                  <a
+                    href="${trailerUrl}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="armadarr-trailer"
+                    aria-label="${localize(this.hass, 'watch_trailer')}"
+                    title="${localize(this.hass, 'watch_trailer')}"
+                    @click="${(e: Event) => e.stopPropagation()}"
+                  >
+                    <ha-icon .icon="${'mdi:play-circle'}" class="armadarr-trailer-icon"></ha-icon>
+                  </a>
+                `
+              : nothing
+          }
         </div>
         <div class="armadarr-info">
-          ${this.config.show_app_badge && item.app_type
-            ? html`<span class="armadarr-app-badge">${item.app_type}</span>`
-            : nothing}
+          ${
+            this.config.show_app_badge && item.app_type
+              ? html`<span class="armadarr-app-badge">${item.app_type}</span>`
+              : nothing
+          }
           <div class="armadarr-title">${item.title}</div>
           ${item.episode ? html`<div class="armadarr-subtitle">${item.episode}</div>` : nothing}
           <div class="armadarr-meta">
-            ${formattedDate
-              ? html`<div class="armadarr-meta-item armadarr-airdate">${formattedDate}</div>`
-              : nothing}
-            ${posterNumberRatingParts.length > 0
-              ? html`<div class="armadarr-meta-item armadarr-number">
-                  ${item.number ? html`<span>${item.number}</span>` : nothing}
-                  ${item.number && ratingText ? html`<span> - </span>` : nothing}
-                  ${ratingText ? html`<span class="armadarr-rating">${ratingText}</span>` : nothing}
-                </div>`
-              : nothing}
-            ${item.studio && !item.number
-              ? html`<div class="armadarr-meta-item armadarr-studio">${item.studio}</div>`
-              : nothing}
-            ${item.genres
-              ? html`<div class="armadarr-meta-item armadarr-genres">${item.genres}</div>`
-              : nothing}
+            ${
+              formattedDate
+                ? html`<div class="armadarr-meta-item armadarr-airdate">${formattedDate}</div>`
+                : nothing
+            }
+            ${
+              posterNumberRatingParts.length > 0
+                ? html`<div class="armadarr-meta-item armadarr-number">
+                    ${item.number ? html`<span>${item.number}</span>` : nothing}
+                    ${item.number && ratingText ? html`<span> - </span>` : nothing}
+                    ${ratingText ? html`<span class="armadarr-rating">${ratingText}</span>` : nothing}
+                  </div>`
+                : nothing
+            }
+            ${
+              item.studio && !item.number
+                ? html`<div class="armadarr-meta-item armadarr-studio">${item.studio}</div>`
+                : nothing
+            }
+            ${
+              item.genres
+                ? html`<div class="armadarr-meta-item armadarr-genres">${item.genres}</div>`
+                : nothing
+            }
           </div>
         </div>
       `;
@@ -912,74 +958,36 @@ export class ArmadarrCard extends LitElement implements LovelaceCard {
           <div class="armadarr-fanart-fade"></div>
         </div>
         <div class="armadarr-info">
-          ${this.config.show_app_badge && item.app_type
-            ? html`<span class="armadarr-app-badge">${item.app_type}</span>`
-            : nothing}
+          ${
+            this.config.show_app_badge && item.app_type
+              ? html`<span class="armadarr-app-badge">${item.app_type}</span>`
+              : nothing
+          }
           <div class="armadarr-title">${item.title}</div>
           <div class="armadarr-subtitle">${fanartSubtitleParts.join(' · ')}</div>
           <div class="armadarr-meta">
-            ${ratingStudioParts.length > 0
-              ? html`<div class="armadarr-meta-item armadarr-rating-studio">
-                  ${ratingText ? html`<span class="armadarr-rating">${ratingText}</span>` : nothing}
-                  ${ratingText && item.studio ? html`<span> - </span>` : nothing}
-                  ${item.studio
-                    ? html`<span class="armadarr-studio">${item.studio}</span>`
-                    : nothing}
-                </div>`
-              : nothing}
-            ${item.genres
-              ? html`<div class="armadarr-meta-item armadarr-genres">${item.genres}</div>`
-              : nothing}
+            ${
+              ratingStudioParts.length > 0
+                ? html`<div class="armadarr-meta-item armadarr-rating-studio">
+                    ${ratingText ? html`<span class="armadarr-rating">${ratingText}</span>` : nothing}
+                    ${ratingText && item.studio ? html`<span> - </span>` : nothing}
+                    ${
+                      item.studio
+                        ? html`<span class="armadarr-studio">${item.studio}</span>`
+                        : nothing
+                    }
+                  </div>`
+                : nothing
+            }
+            ${
+              item.genres
+                ? html`<div class="armadarr-meta-item armadarr-genres">${item.genres}</div>`
+                : nothing
+            }
           </div>
         </div>
-        ${trailerUrl
-          ? html`
-              <a
-                href="${trailerUrl}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="armadarr-trailer"
-                aria-label="${localize(this.hass, 'watch_trailer')}"
-                title="${localize(this.hass, 'watch_trailer')}"
-                @click="${(e: Event) => e.stopPropagation()}"
-              >
-                <ha-icon .icon="${'mdi:play-circle'}" class="armadarr-trailer-icon"></ha-icon>
-              </a>
-            `
-          : nothing}
-      `;
-    } else if (imageStyle === 'compact') {
-      const image = resolveItemImage(item, 'poster');
-      itemContent = html`
-        <div class="armadarr-image-container">
-          ${this._renderMediaImage(image, item.title, fallbackIcon)}
-        </div>
-        <div class="armadarr-info">
-          ${this.config.show_app_badge && item.app_type
-            ? html`<span class="armadarr-app-badge">${item.app_type}</span>`
-            : nothing}
-          <div class="armadarr-title">${item.title}</div>
-          ${item.episode || item.number
-            ? html`<div class="armadarr-subtitle">
-                ${[item.number, item.episode].filter(Boolean).join(' · ')}
-              </div>`
-            : nothing}
-          <div class="armadarr-meta">
-            ${formattedDate
-              ? html`<span class="armadarr-airdate">${formattedDate}</span>`
-              : nothing}
-            ${ratingText ? html`<span class="armadarr-rating">${ratingText}</span>` : nothing}
-            ${item.studio ? html`<span class="armadarr-studio">${item.studio}</span>` : nothing}
-          </div>
-        </div>
-      `;
-    } else {
-      // grid
-      const image = resolveItemImage(item, 'poster');
-      itemContent = html`
-        <div class="armadarr-image-container">
-          ${this._renderMediaImage(image, item.title, fallbackIcon)}
-          ${trailerUrl
+        ${
+          trailerUrl
             ? html`
                 <a
                   href="${trailerUrl}"
@@ -993,19 +1001,77 @@ export class ArmadarrCard extends LitElement implements LovelaceCard {
                   <ha-icon .icon="${'mdi:play-circle'}" class="armadarr-trailer-icon"></ha-icon>
                 </a>
               `
-            : nothing}
+            : nothing
+        }
+      `;
+    } else if (imageStyle === 'compact') {
+      const image = resolveItemImage(item, 'poster');
+      itemContent = html`
+        <div class="armadarr-image-container">
+          ${this._renderMediaImage(image, item.title, fallbackIcon)}
         </div>
         <div class="armadarr-info">
-          ${this.config.show_app_badge && item.app_type
-            ? html`<span class="armadarr-app-badge">${item.app_type}</span>`
-            : nothing}
+          ${
+            this.config.show_app_badge && item.app_type
+              ? html`<span class="armadarr-app-badge">${item.app_type}</span>`
+              : nothing
+          }
+          <div class="armadarr-title">${item.title}</div>
+          ${
+            item.episode || item.number
+              ? html`<div class="armadarr-subtitle">
+                  ${[item.number, item.episode].filter(Boolean).join(' · ')}
+                </div>`
+              : nothing
+          }
+          <div class="armadarr-meta">
+            ${
+              formattedDate ? html`<span class="armadarr-airdate">${formattedDate}</span>` : nothing
+            }
+            ${ratingText ? html`<span class="armadarr-rating">${ratingText}</span>` : nothing}
+            ${item.studio ? html`<span class="armadarr-studio">${item.studio}</span>` : nothing}
+          </div>
+        </div>
+      `;
+    } else {
+      // grid
+      const image = resolveItemImage(item, 'poster');
+      itemContent = html`
+        <div class="armadarr-image-container">
+          ${this._renderMediaImage(image, item.title, fallbackIcon)}
+          ${
+            trailerUrl
+              ? html`
+                  <a
+                    href="${trailerUrl}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="armadarr-trailer"
+                    aria-label="${localize(this.hass, 'watch_trailer')}"
+                    title="${localize(this.hass, 'watch_trailer')}"
+                    @click="${(e: Event) => e.stopPropagation()}"
+                  >
+                    <ha-icon .icon="${'mdi:play-circle'}" class="armadarr-trailer-icon"></ha-icon>
+                  </a>
+                `
+              : nothing
+          }
+        </div>
+        <div class="armadarr-info">
+          ${
+            this.config.show_app_badge && item.app_type
+              ? html`<span class="armadarr-app-badge">${item.app_type}</span>`
+              : nothing
+          }
           <div class="armadarr-title">${item.title}</div>
           <div class="armadarr-subtitle">${item.episode || formattedDate}</div>
-          ${item.number || ratingText
-            ? html`<div class="armadarr-meta">
-                ${[item.number, ratingText].filter(Boolean).join(' · ')}
-              </div>`
-            : nothing}
+          ${
+            item.number || ratingText
+              ? html`<div class="armadarr-meta">
+                  ${[item.number, ratingText].filter(Boolean).join(' · ')}
+                </div>`
+              : nothing
+          }
         </div>
       `;
     }
@@ -1031,33 +1097,42 @@ export class ArmadarrCard extends LitElement implements LovelaceCard {
         @mouseleave="${this._handleMouseLeave}"
       >
         ${itemContent}
-        ${type === 'wanted_media' && entryId
-          ? html`
-              <button
-                type="button"
-                class="armadarr-request-action ${isRequested ? 'requested' : ''} ${isRequesting
-                  ? 'requesting'
-                  : ''} ${isError ? 'error' : ''}"
-                @click="${(e: Event) => this._requestItem(e, entryId, item.id)}"
-                title="${requestLabel}"
-                aria-label="${requestLabel}"
-                ?disabled="${isRequesting}"
-              >
-                ${isRequesting
-                  ? customElements.get('ha-spinner')
-                    ? html`<ha-spinner class="armadarr-request-progress" size="small"></ha-spinner>`
-                    : html`<span class="armadarr-css-spinner" aria-hidden="true"></span>`
-                  : html`<ha-icon
-                      class="armadarr-request-icon"
-                      .icon="${isError
-                        ? 'mdi:alert-circle'
-                        : isRequested
-                          ? 'mdi:check-circle'
-                          : 'mdi:cloud-download'}"
-                    ></ha-icon>`}
-              </button>
-            `
-          : nothing}
+        ${
+          type === 'wanted_media' && entryId
+            ? html`
+                <button
+                  type="button"
+                  class="armadarr-request-action ${isRequested ? 'requested' : ''} ${
+                    isRequesting ? 'requesting' : ''
+                  } ${isError ? 'error' : ''}"
+                  @click="${(e: Event) => this._requestItem(e, entryId, item.id)}"
+                  title="${requestLabel}"
+                  aria-label="${requestLabel}"
+                  ?disabled="${isRequesting}"
+                >
+                  ${
+                    isRequesting
+                      ? customElements.get('ha-spinner')
+                        ? html`<ha-spinner
+                            class="armadarr-request-progress"
+                            size="small"
+                          ></ha-spinner>`
+                        : html`<span class="armadarr-css-spinner" aria-hidden="true"></span>`
+                      : html`<ha-icon
+                          class="armadarr-request-icon"
+                          .icon="${
+                            isError
+                              ? 'mdi:alert-circle'
+                              : isRequested
+                                ? 'mdi:check-circle'
+                                : 'mdi:cloud-download'
+                          }"
+                        ></ha-icon>`
+                  }
+                </button>
+              `
+            : nothing
+        }
       </div>
     `;
   }
@@ -1105,18 +1180,24 @@ export class ArmadarrCard extends LitElement implements LovelaceCard {
                 <div class="armadarr-queue-meta">
                   <span>${q.progress.toFixed(0)}%</span>
                   ${q.timeleft ? html`<span>ETA ${q.timeleft}</span>` : nothing}
-                  ${q.size > 0
-                    ? html`<span>${formatBytes(q.size_left)} / ${formatBytes(q.size)}</span>`
-                    : nothing}
+                  ${
+                    q.size > 0
+                      ? html`<span>${formatBytes(q.size_left)} / ${formatBytes(q.size)}</span>`
+                      : nothing
+                  }
                   ${q.quality ? html`<span>${q.quality}</span>` : nothing}
                   ${q.download_client ? html`<span>${q.download_client}</span>` : nothing}
-                  ${this.config.show_app_badge && q.app_type
-                    ? html`<span class="armadarr-app-badge">${q.app_type}</span>`
-                    : nothing}
+                  ${
+                    this.config.show_app_badge && q.app_type
+                      ? html`<span class="armadarr-app-badge">${q.app_type}</span>`
+                      : nothing
+                  }
                 </div>
-                ${q.status_messages.length > 0
-                  ? html`<div class="armadarr-queue-warning">${q.status_messages[0]}</div>`
-                  : nothing}
+                ${
+                  q.status_messages.length > 0
+                    ? html`<div class="armadarr-queue-warning">${q.status_messages[0]}</div>`
+                    : nothing
+                }
               </div>
             `;
           },
@@ -1145,14 +1226,18 @@ export class ArmadarrCard extends LitElement implements LovelaceCard {
               <div class="armadarr-queue-meta">
                 <span>${h.event_type}</span>
                 ${h.quality ? html`<span>${h.quality}</span>` : nothing}
-                ${h.date
-                  ? html`<span
-                      >${formatDate(h.date, locale, Boolean(this.config.relative_time))}</span
-                    >`
-                  : nothing}
-                ${this.config.show_app_badge && h.app_type
-                  ? html`<span class="armadarr-app-badge">${h.app_type}</span>`
-                  : nothing}
+                ${
+                  h.date
+                    ? html`<span
+                        >${formatDate(h.date, locale, Boolean(this.config.relative_time))}</span
+                      >`
+                    : nothing
+                }
+                ${
+                  this.config.show_app_badge && h.app_type
+                    ? html`<span class="armadarr-app-badge">${h.app_type}</span>`
+                    : nothing
+                }
               </div>
             </div>
           `,
@@ -1195,74 +1280,93 @@ export class ArmadarrCard extends LitElement implements LovelaceCard {
           </div>
           <div class="armadarr-modal-body">
             <div class="armadarr-detail-hero">
-              ${poster
-                ? html`<img src="${poster}" alt="${item.title}" class="armadarr-detail-poster" />`
-                : nothing}
+              ${
+                poster
+                  ? html`<img src="${poster}" alt="${item.title}" class="armadarr-detail-poster" />`
+                  : nothing
+              }
               <div>
-                ${item.app_type
-                  ? html`<span class="armadarr-app-badge">${item.app_type}</span>`
-                  : nothing}
-                ${item.episode || item.number
-                  ? html`<div>
-                      <strong>${[item.number, item.episode].filter(Boolean).join(' · ')}</strong>
-                    </div>`
-                  : nothing}
+                ${
+                  item.app_type
+                    ? html`<span class="armadarr-app-badge">${item.app_type}</span>`
+                    : nothing
+                }
+                ${
+                  item.episode || item.number
+                    ? html`<div>
+                        <strong>${[item.number, item.episode].filter(Boolean).join(' · ')}</strong>
+                      </div>`
+                    : nothing
+                }
                 ${formattedDate ? html`<div>${formattedDate}</div>` : nothing}
-                ${item.rating || item.runtime || item.studio
-                  ? html`<div style="color: var(--secondary-text-color); margin-top: 4px;">
-                      ${[
-                        item.rating ? `★ ${item.rating}` : '',
-                        item.runtime
-                          ? localize(this.hass, 'minutes_short', { min: item.runtime })
-                          : '',
-                        item.studio || '',
-                      ]
-                        .filter(Boolean)
-                        .join(' · ')}
-                    </div>`
-                  : nothing}
-                ${item.genres
-                  ? html`<div style="color: var(--secondary-text-color); margin-top: 4px;">
-                      ${item.genres}
-                    </div>`
-                  : nothing}
+                ${
+                  item.rating || item.runtime || item.studio
+                    ? html`<div style="color: var(--secondary-text-color); margin-top: 4px;">
+                        ${[
+                          item.rating ? `★ ${item.rating}` : '',
+                          item.runtime
+                            ? localize(this.hass, 'minutes_short', { min: item.runtime })
+                            : '',
+                          item.studio || '',
+                        ]
+                          .filter(Boolean)
+                          .join(' · ')}
+                      </div>`
+                    : nothing
+                }
+                ${
+                  item.genres
+                    ? html`<div style="color: var(--secondary-text-color); margin-top: 4px;">
+                        ${item.genres}
+                      </div>`
+                    : nothing
+                }
               </div>
             </div>
             <div>${item.summary || localize(this.hass, 'no_summary')}</div>
           </div>
           <div class="armadarr-modal-actions">
-            ${trailerUrl
-              ? html`<a
-                  class="armadarr-btn"
-                  href="${trailerUrl}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <ha-icon .icon="${'mdi:play-circle'}" style="--mdc-icon-size: 18px;"></ha-icon>
-                  ${localize(this.hass, 'watch_trailer')}
-                </a>`
-              : nothing}
-            ${externalUrl
-              ? html`<a
-                  class="armadarr-btn"
-                  href="${externalUrl}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <ha-icon .icon="${'mdi:open-in-new'}" style="--mdc-icon-size: 18px;"></ha-icon>
-                  ${localize(this.hass, 'open_external')}
-                </a>`
-              : nothing}
-            ${isWanted && entryId
-              ? html`<button
-                  type="button"
-                  class="armadarr-btn primary"
-                  @click="${(e: Event) => this._requestItem(e, entryId, item.id)}"
-                >
-                  <ha-icon .icon="${'mdi:cloud-download'}" style="--mdc-icon-size: 18px;"></ha-icon>
-                  ${localize(this.hass, 'request_download')}
-                </button>`
-              : nothing}
+            ${
+              trailerUrl
+                ? html`<a
+                    class="armadarr-btn"
+                    href="${trailerUrl}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <ha-icon .icon="${'mdi:play-circle'}" style="--mdc-icon-size: 18px;"></ha-icon>
+                    ${localize(this.hass, 'watch_trailer')}
+                  </a>`
+                : nothing
+            }
+            ${
+              externalUrl
+                ? html`<a
+                    class="armadarr-btn"
+                    href="${externalUrl}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <ha-icon .icon="${'mdi:open-in-new'}" style="--mdc-icon-size: 18px;"></ha-icon>
+                    ${localize(this.hass, 'open_external')}
+                  </a>`
+                : nothing
+            }
+            ${
+              isWanted && entryId
+                ? html`<button
+                    type="button"
+                    class="armadarr-btn primary"
+                    @click="${(e: Event) => this._requestItem(e, entryId, item.id)}"
+                  >
+                    <ha-icon
+                      .icon="${'mdi:cloud-download'}"
+                      style="--mdc-icon-size: 18px;"
+                    ></ha-icon>
+                    ${localize(this.hass, 'request_download')}
+                  </button>`
+                : nothing
+            }
             <button
               type="button"
               class="armadarr-btn"
@@ -1438,208 +1542,223 @@ export class ArmadarrCard extends LitElement implements LovelaceCard {
           </div>
 
           <div class="armadarr-modal-body">
-            ${this._addInstances.length === 0
-              ? html`<div class="armadarr-empty">${localize(this.hass, 'no_add_instances')}</div>`
-              : html`
-                  <div class="armadarr-form-row">
-                    <label for="armadarr-add-instance">
-                      ${localize(this.hass, 'instance_label')}
-                    </label>
-                    <select
-                      id="armadarr-add-instance"
-                      class="armadarr-select"
-                      .value="${this._selectedAddEntryId}"
-                      @change="${(e: Event) => {
-                        this._selectedAddEntryId = (e.target as HTMLSelectElement).value;
-                        this._lookupResults = [];
-                        this._addFeedback = null;
-                        void this._loadAddConfigData(this._selectedAddEntryId);
-                      }}"
-                    >
-                      ${this._addInstances.map(
-                        (inst) => html`
-                          <option
-                            value="${inst.entry_id}"
-                            ?selected="${inst.entry_id === this._selectedAddEntryId}"
-                          >
-                            ${inst.title} (${inst.app_type})
-                          </option>
-                        `,
-                      )}
-                    </select>
-                  </div>
+            ${
+              this._addInstances.length === 0
+                ? html`<div class="armadarr-empty">${localize(this.hass, 'no_add_instances')}</div>`
+                : html`
+                    <div class="armadarr-form-row">
+                      <label for="armadarr-add-instance">
+                        ${localize(this.hass, 'instance_label')}
+                      </label>
+                      <select
+                        id="armadarr-add-instance"
+                        class="armadarr-select"
+                        .value="${this._selectedAddEntryId}"
+                        @change="${(e: Event) => {
+                          this._selectedAddEntryId = (e.target as HTMLSelectElement).value;
+                          this._lookupResults = [];
+                          this._addFeedback = null;
+                          void this._loadAddConfigData(this._selectedAddEntryId);
+                        }}"
+                      >
+                        ${this._addInstances.map(
+                          (inst) => html`
+                            <option
+                              value="${inst.entry_id}"
+                              ?selected="${inst.entry_id === this._selectedAddEntryId}"
+                            >
+                              ${inst.title} (${inst.app_type})
+                            </option>
+                          `,
+                        )}
+                      </select>
+                    </div>
 
-                  <div class="armadarr-search-row">
-                    <input
-                      type="text"
-                      class="armadarr-search-input"
-                      .value="${this._lookupTerm}"
-                      placeholder="${localize(this.hass, 'search_term_placeholder')}"
-                      @input="${(e: Event) => {
-                        this._lookupTerm = (e.target as HTMLInputElement).value;
-                      }}"
-                      @keydown="${(e: KeyboardEvent) => {
-                        if (e.key === 'Enter') void this._runLookup();
-                      }}"
-                    />
-                    <button
-                      type="button"
-                      class="armadarr-btn primary"
-                      ?disabled="${this._lookupLoading || !this._lookupTerm.trim()}"
-                      @click="${this._runLookup}"
-                    >
-                      ${localize(this.hass, this._lookupLoading ? 'searching' : 'search_action')}
-                    </button>
-                  </div>
+                    <div class="armadarr-search-row">
+                      <input
+                        type="text"
+                        class="armadarr-search-input"
+                        .value="${this._lookupTerm}"
+                        placeholder="${localize(this.hass, 'search_term_placeholder')}"
+                        @input="${(e: Event) => {
+                          this._lookupTerm = (e.target as HTMLInputElement).value;
+                        }}"
+                        @keydown="${(e: KeyboardEvent) => {
+                          if (e.key === 'Enter') void this._runLookup();
+                        }}"
+                      />
+                      <button
+                        type="button"
+                        class="armadarr-btn primary"
+                        ?disabled="${this._lookupLoading || !this._lookupTerm.trim()}"
+                        @click="${this._runLookup}"
+                      >
+                        ${localize(this.hass, this._lookupLoading ? 'searching' : 'search_action')}
+                      </button>
+                    </div>
 
-                  ${this._lookupResults.length > 0
-                    ? html`
-                        <div class="armadarr-lookup-list">
-                          ${this._lookupResults.slice(0, 12).map((res, idx) => {
-                            const label =
-                              res.title || res.artistName || res.authorName || 'Unknown';
-                            const thumb =
-                              res.remotePoster ||
-                              res.images?.find(
-                                (img) => img.coverType === 'poster' || img.coverType === 'cover',
-                              )?.remoteUrl;
-                            return html`
-                              <button
-                                type="button"
-                                class="armadarr-lookup-item ${idx === this._selectedLookupIndex
-                                  ? 'selected'
-                                  : ''}"
-                                @click="${() => {
-                                  this._selectedLookupIndex = idx;
+                    ${
+                      this._lookupResults.length > 0
+                        ? html`
+                            <div class="armadarr-lookup-list">
+                              ${this._lookupResults.slice(0, 12).map((res, idx) => {
+                                const label =
+                                  res.title || res.artistName || res.authorName || 'Unknown';
+                                const thumb =
+                                  res.remotePoster ||
+                                  res.images?.find(
+                                    (img) =>
+                                      img.coverType === 'poster' || img.coverType === 'cover',
+                                  )?.remoteUrl;
+                                return html`
+                                  <button
+                                    type="button"
+                                    class="armadarr-lookup-item ${
+                                      idx === this._selectedLookupIndex ? 'selected' : ''
+                                    }"
+                                    @click="${() => {
+                                      this._selectedLookupIndex = idx;
+                                    }}"
+                                  >
+                                    ${
+                                      thumb
+                                        ? html`<img
+                                            src="${thumb}"
+                                            alt="${label}"
+                                            class="armadarr-lookup-thumb"
+                                            loading="lazy"
+                                          />`
+                                        : nothing
+                                    }
+                                    <div style="min-width: 0; flex: 1;">
+                                      <div class="armadarr-queue-title">
+                                        ${label}${res.year ? ` (${res.year})` : ''}
+                                      </div>
+                                      ${
+                                        res.overview
+                                          ? html`<div
+                                              style="font-size: 0.8em; color: var(--secondary-text-color); overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;"
+                                            >
+                                              ${res.overview}
+                                            </div>`
+                                          : nothing
+                                      }
+                                    </div>
+                                  </button>
+                                `;
+                              })}
+                            </div>
+                          `
+                        : nothing
+                    }
+                    ${
+                      this._addConfigData
+                        ? html`
+                            <div class="armadarr-form-row">
+                              <label for="armadarr-quality-profile">
+                                ${localize(this.hass, 'quality_profile')}
+                              </label>
+                              <select
+                                id="armadarr-quality-profile"
+                                class="armadarr-select"
+                                .value="${this._selectedQualityId}"
+                                @change="${(e: Event) => {
+                                  this._selectedQualityId = (e.target as HTMLSelectElement).value;
                                 }}"
                               >
-                                ${thumb
-                                  ? html`<img
-                                      src="${thumb}"
-                                      alt="${label}"
-                                      class="armadarr-lookup-thumb"
-                                      loading="lazy"
-                                    />`
-                                  : nothing}
-                                <div style="min-width: 0; flex: 1;">
-                                  <div class="armadarr-queue-title">
-                                    ${label}${res.year ? ` (${res.year})` : ''}
-                                  </div>
-                                  ${res.overview
-                                    ? html`<div
-                                        style="font-size: 0.8em; color: var(--secondary-text-color); overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;"
+                                ${(this._addConfigData.quality_profiles || []).map(
+                                  (qp) => html`
+                                    <option
+                                      value="${String(qp.id)}"
+                                      ?selected="${String(qp.id) === this._selectedQualityId}"
+                                    >
+                                      ${qp.name}
+                                    </option>
+                                  `,
+                                )}
+                              </select>
+                            </div>
+
+                            ${
+                              needsMetadata
+                                ? html`
+                                    <div class="armadarr-form-row">
+                                      <label for="armadarr-metadata-profile">
+                                        ${localize(this.hass, 'metadata_profile')}
+                                      </label>
+                                      <select
+                                        id="armadarr-metadata-profile"
+                                        class="armadarr-select"
+                                        .value="${this._selectedMetadataId}"
+                                        @change="${(e: Event) => {
+                                          this._selectedMetadataId = (
+                                            e.target as HTMLSelectElement
+                                          ).value;
+                                        }}"
                                       >
-                                        ${res.overview}
-                                      </div>`
-                                    : nothing}
-                                </div>
-                              </button>
-                            `;
-                          })}
-                        </div>
-                      `
-                    : nothing}
-                  ${this._addConfigData
-                    ? html`
-                        <div class="armadarr-form-row">
-                          <label for="armadarr-quality-profile">
-                            ${localize(this.hass, 'quality_profile')}
-                          </label>
-                          <select
-                            id="armadarr-quality-profile"
-                            class="armadarr-select"
-                            .value="${this._selectedQualityId}"
-                            @change="${(e: Event) => {
-                              this._selectedQualityId = (e.target as HTMLSelectElement).value;
-                            }}"
-                          >
-                            ${(this._addConfigData.quality_profiles || []).map(
-                              (qp) => html`
-                                <option
-                                  value="${String(qp.id)}"
-                                  ?selected="${String(qp.id) === this._selectedQualityId}"
-                                >
-                                  ${qp.name}
-                                </option>
-                              `,
-                            )}
-                          </select>
-                        </div>
+                                        ${(this._addConfigData.metadata_profiles || []).map(
+                                          (mp) => html`
+                                            <option
+                                              value="${String(mp.id)}"
+                                              ?selected="${String(mp.id) === this._selectedMetadataId}"
+                                            >
+                                              ${mp.name}
+                                            </option>
+                                          `,
+                                        )}
+                                      </select>
+                                    </div>
+                                  `
+                                : nothing
+                            }
 
-                        ${needsMetadata
-                          ? html`
-                              <div class="armadarr-form-row">
-                                <label for="armadarr-metadata-profile">
-                                  ${localize(this.hass, 'metadata_profile')}
-                                </label>
-                                <select
-                                  id="armadarr-metadata-profile"
-                                  class="armadarr-select"
-                                  .value="${this._selectedMetadataId}"
-                                  @change="${(e: Event) => {
-                                    this._selectedMetadataId = (
-                                      e.target as HTMLSelectElement
-                                    ).value;
-                                  }}"
-                                >
-                                  ${(this._addConfigData.metadata_profiles || []).map(
-                                    (mp) => html`
-                                      <option
-                                        value="${String(mp.id)}"
-                                        ?selected="${String(mp.id) === this._selectedMetadataId}"
-                                      >
-                                        ${mp.name}
-                                      </option>
-                                    `,
-                                  )}
-                                </select>
-                              </div>
-                            `
-                          : nothing}
+                            <div class="armadarr-form-row">
+                              <label for="armadarr-root-folder">
+                                ${localize(this.hass, 'root_folder')}
+                              </label>
+                              <select
+                                id="armadarr-root-folder"
+                                class="armadarr-select"
+                                .value="${this._selectedRootFolder}"
+                                @change="${(e: Event) => {
+                                  this._selectedRootFolder = (e.target as HTMLSelectElement).value;
+                                }}"
+                              >
+                                ${(this._addConfigData.root_folders || []).map(
+                                  (rf) => html`
+                                    <option
+                                      value="${rf.path}"
+                                      ?selected="${rf.path === this._selectedRootFolder}"
+                                    >
+                                      ${rf.path}
+                                    </option>
+                                  `,
+                                )}
+                              </select>
+                            </div>
 
-                        <div class="armadarr-form-row">
-                          <label for="armadarr-root-folder">
-                            ${localize(this.hass, 'root_folder')}
-                          </label>
-                          <select
-                            id="armadarr-root-folder"
-                            class="armadarr-select"
-                            .value="${this._selectedRootFolder}"
-                            @change="${(e: Event) => {
-                              this._selectedRootFolder = (e.target as HTMLSelectElement).value;
-                            }}"
-                          >
-                            ${(this._addConfigData.root_folders || []).map(
-                              (rf) => html`
-                                <option
-                                  value="${rf.path}"
-                                  ?selected="${rf.path === this._selectedRootFolder}"
-                                >
-                                  ${rf.path}
-                                </option>
-                              `,
-                            )}
-                          </select>
-                        </div>
-
-                        <label class="armadarr-checkbox-row">
-                          <input
-                            type="checkbox"
-                            .checked="${this._searchImmediately}"
-                            @change="${(e: Event) => {
-                              this._searchImmediately = (e.target as HTMLInputElement).checked;
-                            }}"
-                          />
-                          <span>${localize(this.hass, 'search_immediately')}</span>
-                        </label>
-                      `
-                    : nothing}
-                `}
-            ${this._addFeedback
-              ? html`<div class="armadarr-feedback ${this._addFeedback.type}">
-                  ${this._addFeedback.message}
-                </div>`
-              : nothing}
+                            <label class="armadarr-checkbox-row">
+                              <input
+                                type="checkbox"
+                                .checked="${this._searchImmediately}"
+                                @change="${(e: Event) => {
+                                  this._searchImmediately = (e.target as HTMLInputElement).checked;
+                                }}"
+                              />
+                              <span>${localize(this.hass, 'search_immediately')}</span>
+                            </label>
+                          `
+                        : nothing
+                    }
+                  `
+            }
+            ${
+              this._addFeedback
+                ? html`<div class="armadarr-feedback ${this._addFeedback.type}">
+                    ${this._addFeedback.message}
+                  </div>`
+                : nothing
+            }
           </div>
 
           <div class="armadarr-modal-actions">
@@ -1653,21 +1772,25 @@ export class ArmadarrCard extends LitElement implements LovelaceCard {
             >
               ${localize(this.hass, 'close')}
             </button>
-            ${selectedInstance && selectedLookup
-              ? html`
-                  <button
-                    type="button"
-                    class="armadarr-btn primary"
-                    ?disabled="${this._addingMedia ||
-                    !this._selectedQualityId ||
-                    !this._selectedRootFolder ||
-                    (needsMetadata && !this._selectedMetadataId)}"
-                    @click="${this._submitAddMedia}"
-                  >
-                    ${localize(this.hass, this._addingMedia ? 'adding' : 'add_action')}
-                  </button>
-                `
-              : nothing}
+            ${
+              selectedInstance && selectedLookup
+                ? html`
+                    <button
+                      type="button"
+                      class="armadarr-btn primary"
+                      ?disabled="${
+                        this._addingMedia ||
+                        !this._selectedQualityId ||
+                        !this._selectedRootFolder ||
+                        (needsMetadata && !this._selectedMetadataId)
+                      }"
+                      @click="${this._submitAddMedia}"
+                    >
+                      ${localize(this.hass, this._addingMedia ? 'adding' : 'add_action')}
+                    </button>
+                  `
+                : nothing
+            }
           </div>
         </div>
       </div>

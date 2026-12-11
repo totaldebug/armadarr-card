@@ -242,61 +242,63 @@ export class ArmadarrCardEditor extends LitElement implements LovelaceCardEditor
           </a>
         </div>
 
-        ${this._helpersReady
-          ? html`
-              <ha-expansion-panel outlined expanded>
-                <div slot="header" class="title">Main Settings</div>
-                <div class="values">
-                  <ha-form
-                    .hass=${this.hass}
-                    .data=${this._config}
-                    .schema=${MAIN_SCHEMA}
-                    .computeLabel=${this._computeLabel}
-                    @value-changed=${this._valueChanged}
-                  ></ha-form>
-                </div>
-              </ha-expansion-panel>
+        ${
+          this._helpersReady
+            ? html`
+                <ha-expansion-panel outlined expanded>
+                  <div slot="header" class="title">Main Settings</div>
+                  <div class="values">
+                    <ha-form
+                      .hass=${this.hass}
+                      .data=${this._config}
+                      .schema=${MAIN_SCHEMA}
+                      .computeLabel=${this._computeLabel}
+                      @value-changed=${this._valueChanged}
+                    ></ha-form>
+                  </div>
+                </ha-expansion-panel>
 
-              <ha-expansion-panel outlined>
-                <div slot="header" class="title">Display &amp; Filtering</div>
-                <div class="values">
-                  <ha-form
-                    .hass=${this.hass}
-                    .data=${this._config}
-                    .schema=${DISPLAY_SCHEMA}
-                    .computeLabel=${this._computeLabel}
-                    @value-changed=${this._valueChanged}
-                  ></ha-form>
-                </div>
-              </ha-expansion-panel>
+                <ha-expansion-panel outlined>
+                  <div slot="header" class="title">Display &amp; Filtering</div>
+                  <div class="values">
+                    <ha-form
+                      .hass=${this.hass}
+                      .data=${this._config}
+                      .schema=${DISPLAY_SCHEMA}
+                      .computeLabel=${this._computeLabel}
+                      @value-changed=${this._valueChanged}
+                    ></ha-form>
+                  </div>
+                </ha-expansion-panel>
 
-              <ha-expansion-panel outlined>
-                <div slot="header" class="title">Hub &amp; Search / Add</div>
-                <div class="values">
-                  <ha-form
-                    .hass=${this.hass}
-                    .data=${this._config}
-                    .schema=${HUB_SCHEMA}
-                    .computeLabel=${this._computeLabel}
-                    @value-changed=${this._valueChanged}
-                  ></ha-form>
-                </div>
-              </ha-expansion-panel>
+                <ha-expansion-panel outlined>
+                  <div slot="header" class="title">Hub &amp; Search / Add</div>
+                  <div class="values">
+                    <ha-form
+                      .hass=${this.hass}
+                      .data=${this._config}
+                      .schema=${HUB_SCHEMA}
+                      .computeLabel=${this._computeLabel}
+                      @value-changed=${this._valueChanged}
+                    ></ha-form>
+                  </div>
+                </ha-expansion-panel>
 
-              <ha-expansion-panel outlined>
-                <div slot="header" class="title">Interactions</div>
-                <div class="values">
-                  <ha-form
-                    .hass=${this.hass}
-                    .data=${this._config}
-                    .schema=${INTERACTION_SCHEMA}
-                    .computeLabel=${this._computeLabel}
-                    @value-changed=${this._valueChanged}
-                  ></ha-form>
-                </div>
-              </ha-expansion-panel>
-            `
-          : html`<div class="loading">Loading configuration editor...</div>`}
+                <ha-expansion-panel outlined>
+                  <div slot="header" class="title">Interactions</div>
+                  <div class="values">
+                    <ha-form
+                      .hass=${this.hass}
+                      .data=${this._config}
+                      .schema=${INTERACTION_SCHEMA}
+                      .computeLabel=${this._computeLabel}
+                      @value-changed=${this._valueChanged}
+                    ></ha-form>
+                  </div>
+                </ha-expansion-panel>
+              `
+            : html`<div class="loading">Loading configuration editor...</div>`
+        }
       </div>
     `;
   }
